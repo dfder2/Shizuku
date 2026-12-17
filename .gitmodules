@@ -1,4 +1,4 @@
 [submodule "api"]
 	path = api
-	url = https://github.com/yangFenTuoZi/Shizuku-API.git
-	branch = master
+	url = https://github.com/TALPAD-BOOM/Shizuku-API.git
+	branch = talpadboom

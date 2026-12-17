@@ -4,8 +4,6 @@ import moe.shizuku.manager.application
 import android.content.Context
 import android.os.Build
 import android.os.UserManager
-import android.system.ErrnoException
-import android.system.Os
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ktx.createDeviceProtectedStorageContextCompat
 import moe.shizuku.manager.ktx.logd
@@ -50,9 +48,9 @@ object Starter {
         logd(commandInternal[1]!!)
     }
 
-    fun writeDataFiles(context: Context, permission: Boolean = false) {
+    fun writeDataFiles(context: Context) {
         /* FIXME Force writing start.sh everytime to ensure it's new code.
-        if (commandInternal[0] != null && !permission) {
+        if (commandInternal[0] != null) {
             logd("already written")
             return
         }
@@ -60,26 +58,10 @@ object Starter {
 
         val dir = context.createDeviceProtectedStorageContextCompat().filesDir?.parentFile ?: return
 
-        if (permission) {
-            try {
-                Os.chmod(dir.absolutePath, 457 /* 0711 */)
-            } catch (e: ErrnoException) {
-                e.printStackTrace()
-            }
-        }
-
         try {
             val sh = writeScript(context, File(dir, "start.sh"))
-            commandInternal[0] = "sh $sh --apk=${context.applicationInfo.sourceDir}"
+            commandInternal[0] = "sh $sh $userCommand --apk=${context.applicationInfo.sourceDir}"
             logd(commandInternal[0]!!)
-
-            if (permission) {
-                try {
-                    Os.chmod(sh, 420 /* 0644 */)
-                } catch (e: ErrnoException) {
-                    e.printStackTrace()
-                }
-            }
         } catch (e: IOException) {
             loge("write files", e)
         }

@@ -1,4 +1,4 @@
 [submodule "api"]
 	path = api
-	url = https://github.com/TALPAD-BOOM/Shizuku-API.git
+	url = https://github.com/dfder2/Shizuku-API.git
 	branch = talpadboom

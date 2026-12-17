@@ -8,7 +8,7 @@ Fork from [yangFenTuoZi/Shizuku](https://github.com/yangFenTuoZi/Shizuku)
 - 打开主界面会同时以窗口形式打开设置主界面及 `Shizuku` 主界面，无线调试配对输入配对码部分改为以对话框交互
 - 增加仅授权一次 `Shizuku` 权限功能
 - 伪装包名为 `学而思编程` 以适配 `开机启动（无线调试）` 功能并默认启用，只要开机时在 Wi-Fi 环境下即可自动启动，开机后需要等待 1 分钟后再解锁进入桌面避免 shizuku_server 被杀
-- ~~每次启动会同时授予 `InstallerX` 和 `MT 管理器` 的 `所有文件访问权限` 及 `安装未知来源应用` 权限~~（已移除：不再自动静默授予第三方应用权限，需要时请手动执行下方命令）
+- 每次启动会同时授予 `InstallerX` 和 `MT 管理器` 的 `所有文件访问权限` 及 `安装未知来源应用` 权限，避免系统在重启后撤销以上特殊权限导致无法安装应用
 - ~~用户可以创建 `/sdcard/talpad.sh` Shell 脚本在每次启动时以 `Shell` 用户执行命令~~（已移除：避免共享存储中的脚本被任意应用替换后以 Shell 身份执行）
 - 同时修复 `Shizuku 13.6.0` 版本引入的 `MT/NP 管理器` 启动时无法授权 Shell 权限的问题
   （修复在 [Shizuku-API](https://github.com/TALPAD-BOOM/Shizuku-API) 的 `talpadboom` 分支；本仓库子模块已固定到该分支的 `5cf13f2`，无需手动替换）
@@ -30,19 +30,8 @@ Fork from [yangFenTuoZi/Shizuku](https://github.com/yangFenTuoZi/Shizuku)
 
 1. 按照无线 ADB 配对流程配置 Shizuku
 2. 在 `设置` 中启用 `开机启动（无线调试）`
-   - 启用前需先授予 `WRITE_SECURE_SETTINGS` 权限（通过 `rish` 或使用电脑通过 ADB 手动完成，应用不再自动授予自身该权限）
+   - 启用前需先授予 `WRITE_SECURE_SETTINGS` 权限（可通过 `rish` 或使用电脑通过 ADB 完成 / **在 Shizuku 启动时通过 Manager 自动授权**）
    - 执行以下命令 `adb shell pm grant com.tal.pad.program android.permission.WRITE_SECURE_SETTINGS`
-
-### 已移除的自动授权
-
-以下行为已从启动脚本中移除，需要时请自行通过 `rish` 或电脑 ADB 手动执行：
-
-```sh
-adb shell pm grant com.tal.pad.program android.permission.WRITE_SECURE_SETTINGS
-adb shell appops set --uid com.rosan.installer.x.revived MANAGE_EXTERNAL_STORAGE allow
-adb shell appops set --uid bin.mt.plus MANAGE_EXTERNAL_STORAGE allow
-adb shell appops set --uid bin.mt.plus REQUEST_INSTALL_PACKAGES allow
-```
 
 
 > [!CAUTION]
